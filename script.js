@@ -102,3 +102,102 @@ function queueScrollMotion() {
 window.addEventListener("scroll", queueScrollMotion, { passive: true });
 window.addEventListener("resize", queueScrollMotion);
 queueScrollMotion();
+
+const worldTabs = [...document.querySelectorAll(".world-tab")];
+const worldPanels = [...document.querySelectorAll(".world-panel")];
+let activeWorld = 0;
+
+function selectWorld(index) {
+  activeWorld = index;
+  worldTabs.forEach((tab, tabIndex) => {
+    const active = tabIndex === index;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+  worldPanels.forEach((panel, panelIndex) => {
+    const active = panelIndex === index;
+    panel.classList.toggle("is-active", active);
+    panel.hidden = !active;
+  });
+}
+
+worldTabs.forEach((tab, index) => {
+  tab.setAttribute("aria-pressed", String(index === 0));
+  tab.addEventListener("click", () => selectWorld(index));
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(event.key)) return;
+    event.preventDefault();
+    const direction = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
+    const nextIndex = (index + direction + worldTabs.length) % worldTabs.length;
+    selectWorld(nextIndex);
+    worldTabs[nextIndex].focus();
+  });
+});
+
+const worlds = document.querySelector(".worlds");
+const networkCanvas = document.querySelector(".worlds__network");
+let networkVisible = false;
+let networkFrame = 0;
+
+if (worlds instanceof HTMLElement && networkCanvas instanceof HTMLCanvasElement) {
+  const context = networkCanvas.getContext("2d");
+
+  function resizeNetwork() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const bounds = worlds.getBoundingClientRect();
+    networkCanvas.width = Math.round(bounds.width * ratio);
+    networkCanvas.height = Math.round(bounds.height * ratio);
+    networkCanvas.style.width = `${bounds.width}px`;
+    networkCanvas.style.height = `${bounds.height}px`;
+    context?.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function drawNetwork(time = 0) {
+    if (!context || reducedMotion.matches || !networkVisible) return;
+    const width = networkCanvas.clientWidth;
+    const height = networkCanvas.clientHeight;
+    const center = { x: width * 0.32, y: height * 0.5 };
+    const nodes = [
+      { x: width * 0.08, y: height * 0.16 },
+      { x: width * 0.2, y: height * 0.28 },
+      { x: width * 0.2, y: height * 0.72 },
+      { x: width * 0.08, y: height * 0.84 },
+      { x: width * 0.42, y: height * 0.23 },
+    ];
+    const pulse = (Math.sin(time / 620) + 1) / 2;
+
+    context.clearRect(0, 0, width, height);
+    nodes.forEach((node, index) => {
+      const active = index === activeWorld;
+      context.beginPath();
+      context.moveTo(center.x, center.y);
+      context.lineTo(node.x, node.y);
+      context.strokeStyle = active ? "rgba(244,242,236,.38)" : "rgba(244,242,236,.12)";
+      context.lineWidth = active ? 1.25 : 0.75;
+      context.stroke();
+
+      context.beginPath();
+      context.arc(node.x, node.y, active ? 4 + pulse * 3 : 3, 0, Math.PI * 2);
+      context.fillStyle = active ? "rgba(244,242,236,.9)" : "rgba(244,242,236,.35)";
+      context.fill();
+    });
+    networkFrame = requestAnimationFrame(drawNetwork);
+  }
+
+  const networkObserver = new IntersectionObserver(
+    ([entry]) => {
+      networkVisible = entry.isIntersecting;
+      cancelAnimationFrame(networkFrame);
+      if (networkVisible && !reducedMotion.matches) {
+        resizeNetwork();
+        networkFrame = requestAnimationFrame(drawNetwork);
+      } else if (context) {
+        context.clearRect(0, 0, networkCanvas.clientWidth, networkCanvas.clientHeight);
+      }
+    },
+    { threshold: 0.08 },
+  );
+
+  networkObserver.observe(worlds);
+  window.addEventListener("resize", resizeNetwork, { passive: true });
+}

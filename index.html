@@ -84,77 +84,66 @@
           <p class="section-label">02 / Our businesses</p>
           <h2>Five streams.<br />One shared way of working.</h2>
         </div>
-        <div class="editorial-grid">
-          <article class="business-item">
-            <p>01 / Technology platforms &amp; services</p>
-            <div>
+        <div class="worlds" data-scroll="worlds">
+          <canvas class="worlds__network" aria-hidden="true"></canvas>
+          <div class="worlds__center" aria-hidden="true">
+            <span>TFFC</span>
+            <small>One group</small>
+          </div>
+          <div class="worlds__index" aria-label="Business streams">
+            <button class="world-tab is-active" type="button" data-world="technology">
+              <span>01</span> Technology
+            </button>
+            <button class="world-tab" type="button" data-world="community">
+              <span>02</span> Community
+            </button>
+            <button class="world-tab" type="button" data-world="study">
+              <span>03</span> Study
+            </button>
+            <button class="world-tab" type="button" data-world="learning">
+              <span>04</span> Learning
+            </button>
+            <button class="world-tab" type="button" data-world="commerce">
+              <span>05</span> Commerce
+            </button>
+          </div>
+          <div class="world-stage" aria-live="polite">
+            <article class="world-panel is-active" data-panel="technology">
+              <p class="world-panel__eyebrow">Technology platforms &amp; services</p>
               <h3>Enkanter.ai</h3>
-              <p>
-                Websites, software platforms, AI solutions and digital systems
-                for clients.
-              </p>
-              <a href="https://enkanter-ai.vercel.app/" target="_blank" rel="noreferrer">Visit Enkanter.ai</a>
-              <div class="client-links" aria-label="Technology services client websites">
+              <p>Websites, software platforms, AI solutions and digital systems for clients.</p>
+              <a href="https://enkanter-ai.vercel.app/" target="_blank" rel="noreferrer">Enter Enkanter.ai</a>
+              <div class="world-panel__links">
                 <a href="https://kuehandkopi-tn8c.vercel.app/" target="_blank" rel="noreferrer">Kueh &amp; Kopi</a>
                 <a href="https://astrix-omega.vercel.app/" target="_blank" rel="noreferrer">Astrix</a>
                 <a href="https://lik-mu.vercel.app/" target="_blank" rel="noreferrer">Lik</a>
               </div>
-            </div>
-          </article>
-          <figure class="image-block detail-image">
-            <img
-              src="assets/businesses-studio.jpg"
-              alt="A precise, light-filled workspace representing the group's operating businesses"
-              width="1600"
-              height="1068"
-              loading="lazy"
-            />
-            <figcaption>Independent businesses / shared discipline</figcaption>
-          </figure>
-          <article class="business-item">
-            <p>02 / Community</p>
-            <div>
-              <h3>Eyalvathu Karavel Foundation</h3>
-              <p>
-                Nutrition and learning support for children in Tamil Nadu,
-                with transparent, documented outreach.
-              </p>
-              <a href="https://eyalvathukaravel.org/" target="_blank" rel="noreferrer">Visit foundation</a>
-            </div>
-          </article>
-          <article class="business-item">
-            <p>03 / Education</p>
-            <div>
-              <h3>Abroad Study Consultancy</h3>
-              <p>
-                Guidance for students through education choices, applications
-                and preparation for studying abroad.
-              </p>
-              <a href="https://openhorizon-seven.vercel.app/" target="_blank" rel="noreferrer">Visit consultancy</a>
-            </div>
-          </article>
-          <article class="business-item">
-            <p>04 / Learning</p>
-            <div>
-              <h3>Education Company</h3>
-              <p>
-                Online instruction in AI, agentic systems, data science and
-                analytics, shaped around the learner.
-              </p>
-              <a href="https://openclass-pi.vercel.app/" target="_blank" rel="noreferrer">Visit education company</a>
-            </div>
-          </article>
-          <article class="business-item business-item--soon">
-            <p>05 / Commerce</p>
-            <div>
-              <h3>Fable Commerce</h3>
-              <p>
-                A future commerce house for building and scaling
-                direct-to-customer brands.
-              </p>
-              <span>Coming soon</span>
-            </div>
-          </article>
+            </article>
+            <article class="world-panel" data-panel="community" hidden>
+              <p class="world-panel__eyebrow">Community</p>
+              <h3>Eyalvathu<br />Karavel Foundation</h3>
+              <p>Nutrition and learning support for children in Tamil Nadu, with transparent, documented outreach.</p>
+              <a href="https://eyalvathukaravel.org/" target="_blank" rel="noreferrer">Enter the foundation</a>
+            </article>
+            <article class="world-panel" data-panel="study" hidden>
+              <p class="world-panel__eyebrow">Education</p>
+              <h3>Abroad Study<br />Consultancy</h3>
+              <p>Guidance for students through education choices, applications and preparation for studying abroad.</p>
+              <a href="https://openhorizon-seven.vercel.app/" target="_blank" rel="noreferrer">Enter consultancy</a>
+            </article>
+            <article class="world-panel" data-panel="learning" hidden>
+              <p class="world-panel__eyebrow">Learning</p>
+              <h3>Education<br />Company</h3>
+              <p>Online instruction in AI, agentic systems, data science and analytics, shaped around the learner.</p>
+              <a href="https://openclass-pi.vercel.app/" target="_blank" rel="noreferrer">Enter education company</a>
+            </article>
+            <article class="world-panel" data-panel="commerce" hidden>
+              <p class="world-panel__eyebrow">Commerce / coming soon</p>
+              <h3>Fable<br />Commerce</h3>
+              <p>A future commerce house for building and scaling direct-to-customer brands.</p>
+              <span class="world-status">In formation</span>
+            </article>
+          </div>
         </div>
       </section>
 

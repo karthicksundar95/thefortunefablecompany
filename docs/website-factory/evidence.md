@@ -22,6 +22,11 @@
   - Principles track reached 50% progress with a changing computed transform.
   - Foundation frame pinned at the viewport top while its copy reached 81%
     reveal progress.
+- Verified the One Parent, Many Worlds constellation:
+  - All five controls selected the correct business panel.
+  - Canvas rendered 7,720 non-transparent pixels at desktop size.
+  - Inactive business panels were removed from the active display and
+    accessibility path with native `hidden`.
 - Reduced-motion check confirmed foundation text remains visible and static
   (`opacity: 1`, `transform: none`).
 - Updated the plugin's design critic and repair contracts to check these failures

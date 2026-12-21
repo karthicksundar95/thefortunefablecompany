@@ -36,6 +36,12 @@ Only a short hero image/title entrance plus one-time section reveals and subtle
 image scale on hover. Motion follows the reading sequence, avoids scroll
 scrubbing, and respects reduced-motion preferences.
 
+The primary signature interaction is the “One Parent, Many Worlds” constellation:
+five business controls orbit one TFFC center, activate distinct content worlds,
+and drive a lightweight canvas network. Hero recession, a horizontal principles
+transition, and a pinned foundation frame support that narrative rather than
+competing with it.
+
 ## Anti-patterns
 
 No stock metrics, testimonials, decorative gradients, rounded card grids,
