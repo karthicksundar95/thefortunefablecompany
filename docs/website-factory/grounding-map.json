@@ -31,7 +31,7 @@
         "7": "Vercel View Transition and interface guidance informed native state changes, keyboard operation and URL-reflected tabs.",
         "9": "Playwright verified all five selections, keyboard operation, active state and canvas pixels."
       },
-      "contribution": "Connects five independent businesses to one TFFC parent through a live selection interface.",
+      "contribution": "Connects five business streams, including Kota Jewels in Commerce, to one TFFC parent through a live selection interface.",
       "adapted": "Review criteria and browser verification, not component source.",
       "notCopied": "No component, canvas code, visual identity or source copy was reused.",
       "evidence": ["script.js:selectWorld", "script.js:drawNetwork", "styles.css::view-transition", "docs/website-factory/evidence.md", "21st.dev discovery query"],

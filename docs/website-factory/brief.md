@@ -10,6 +10,9 @@ company and business content inside a premium editorial visual direction.
 The group description, five business streams, outbound links, foundation
 message and contact email were migrated from
 `/Users/karthicksundar/Documents/Personal/Projects/The Fortune Fable Company`.
+The Commerce stream now includes Kota Jewels, using the repository's existing
+deployed Kota storefront as its destination and source for the short brand
+description.
 
 ## Audiences
 
@@ -40,5 +43,5 @@ photography is a visual concept and requires approval for production.
 
 ## Assumptions
 
-The premium editorial treatment is an appropriate redesign direction. All five
-business links should be rechecked before production deployment.
+The premium editorial treatment is an appropriate redesign direction. All
+outbound business links should be rechecked before production deployment.

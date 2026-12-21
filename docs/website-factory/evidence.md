@@ -29,6 +29,9 @@
     accessibility path with native `hidden`.
 - Grounding review mode is available at `?grounding=1`. It records sources with
   direct evidence in the project; production requests do not load the overlay.
+- Kota Jewels is present in the Commerce panel with its deployed storefront link
+  (`https://kota-jewels.vercel.app/websites/kota-jewels/v1/`) and a description
+  taken from the Kota concept.
 - 21st.dev authenticated successfully through its official
   `@21st-dev/cli` package. A catalog query returned five motion/portfolio
   candidates, including Interactive Video Portfolio Scroller, Portfolio
@@ -64,7 +67,8 @@
 ## Known limitations
 
 The group description, five business streams, links and contact email were
-migrated from the previous website project. Only the visual direction and stock
+migrated from the previous website project; the Kota commerce content comes from
+the existing repository storefront. Only the visual direction and stock
 photography remain concept-stage. Automated 375/768/1280/1920 viewport checks,
 200% reflow, menu interaction testing, and Unslop review remain unperformed
 because those tools were unavailable or denied in the session.
