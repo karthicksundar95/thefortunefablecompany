@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "id": 1,
+      "name": "Astryx",
+      "identity": "CSS-native design-system implementation guidance",
+      "url": "https://github.com/meta/astryx",
+      "status": "complete"
+    },
+    {
+      "id": 5,
+      "name": "21st.dev",
+      "identity": "Component discovery registry, MCP and CLI",
+      "url": "https://21st.dev/",
+      "status": "complete"
+    },
+    {
+      "id": 6,
+      "name": "Taste skill",
+      "identity": "Art direction, copy hierarchy and responsive composition",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "status": "complete"
+    },
+    {
+      "id": 7,
+      "name": "Vercel agent skills",
+      "identity": "View transitions and web interface guidelines",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "status": "complete"
+    },
+    {
+      "id": 3,
+      "name": "Unslop",
+      "identity": "Design-quality detector and critique workflow",
+      "url": "https://github.com/heydamir/unslop",
+      "status": "complete"
+    },
+    {
+      "id": 9,
+      "name": "Playwright CLI",
+      "identity": "Browser automation and rendered evidence",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "status": "complete"
+    }
+  ]
+}

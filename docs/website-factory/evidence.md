@@ -27,6 +27,26 @@
   - Canvas rendered 7,720 non-transparent pixels at desktop size.
   - Inactive business panels were removed from the active display and
     accessibility path with native `hidden`.
+- Grounding review mode is available at `?grounding=1`. It records sources with
+  direct evidence in the project; production requests do not load the overlay.
+- 21st.dev authenticated successfully through its official
+  `@21st-dev/cli` package. A catalog query returned five motion/portfolio
+  candidates, including Interactive Video Portfolio Scroller, Portfolio
+  Projects Showcase, and 3D Stacked Website Cards Scroll. They informed the
+  constellation direction as reference evidence only; no source was copied or
+  paid retrieval invoked.
+- The ready-source redesign added direct evidence for Astryx, Taste and Vercel:
+  - CSS-native image lens and transform/opacity transitions.
+  - Three-second hero hierarchy and plain-language section copy.
+  - Native View Transitions, URL-reflected business state, visible focus and
+    transform-only interactive motion.
+- Playwright verified the final state convergence:
+  - `world=commerce` selected Commerce, counter `05`, and the matching color.
+  - Rapid switching settled panel, counter, URL and color to the same business.
+  - 375px viewport had `scrollWidth === clientWidth`.
+  - Reduced motion hid the lens and left panel transforms static.
+- Grounding review now reports **6 direct sources** across 5 components:
+  Astryx, Unslop, 21st.dev, Taste, Vercel, and Playwright.
 - Reduced-motion check confirmed foundation text remains visible and static
   (`opacity: 1`, `transform: none`).
 - Updated the plugin's design critic and repair contracts to check these failures

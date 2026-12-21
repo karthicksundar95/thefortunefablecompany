@@ -42,6 +42,14 @@ and drive a lightweight canvas network. Hero recession, a horizontal principles
 transition, and a pinned foundation frame support that narrative rather than
 competing with it.
 
+The ready-source revision adds:
+
+- a pointer-reactive architectural lens in the hero;
+- native View Transitions between business worlds;
+- URL-reflected world state;
+- a distinct atmospheric color for each selected business;
+- scroll and transition behavior that remains static under reduced motion.
+
 ## Anti-patterns
 
 No stock metrics, testimonials, decorative gradients, rounded card grids,

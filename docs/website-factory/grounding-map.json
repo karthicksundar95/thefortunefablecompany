@@ -1,0 +1,87 @@
+{
+  "project": "The Fortune Fable Company",
+  "build": "development-review",
+  "components": [
+    {
+      "name": "Cinematic first viewport",
+      "selector": ".hero",
+      "sourceIds": [1, 3, 5, 6, 9],
+      "sourceContributions": {
+        "3": "Unslop review removed duplicate identity, orphan metadata, generated punctuation and a staccato slogan.",
+        "1": "Astryx guidance favored a CSS-native image lens and transform-based movement over a JavaScript layout workaround.",
+        "5": "21st.dev discovery provided animated portfolio and cinematic landing references for the visual treatment.",
+        "6": "Taste skill shaped the three-second hierarchy: family-of-businesses proposition, dominant name and one next action.",
+        "9": "Playwright rendered the first viewport and verified the image, hierarchy and content before acceptance."
+      },
+      "contribution": "Established one identity, one proposition and one action over the architecture image.",
+      "adapted": "Quality findings and rendered-evidence principles.",
+      "notCopied": "No hero code, layout, copy or artwork was copied from either source.",
+      "evidence": ["DESIGN.md", "docs/website-factory/evidence.md", "index.html:.hero", "styles.css:.hero"],
+      "rightsStatus": "review-process-only"
+    },
+    {
+      "name": "One Parent, Many Worlds constellation",
+      "selector": ".worlds",
+      "sourceIds": [1, 3, 5, 6, 7, 9],
+      "sourceContributions": {
+        "3": "Unslop confirmed the interaction did not rely on generic cards or layout-animation patterns.",
+        "1": "Astryx CSS-native principles informed the layer, transform and state-composition treatment.",
+        "5": "Authenticated 21st.dev discovery returned animated portfolio/world patterns, informing the decision to use a selector-driven stage rather than a static grid.",
+        "6": "Taste skill supported a product-specific selector over a repetitive component grid.",
+        "7": "Vercel View Transition and interface guidance informed native state changes, keyboard operation and URL-reflected tabs.",
+        "9": "Playwright verified all five selections, keyboard operation, active state and canvas pixels."
+      },
+      "contribution": "Connects five independent businesses to one TFFC parent through a live selection interface.",
+      "adapted": "Review criteria and browser verification, not component source.",
+      "notCopied": "No component, canvas code, visual identity or source copy was reused.",
+      "evidence": ["script.js:selectWorld", "script.js:drawNetwork", "styles.css::view-transition", "docs/website-factory/evidence.md", "21st.dev discovery query"],
+      "rightsStatus": "review-process-only"
+    },
+    {
+      "name": "Scroll principle transition",
+      "selector": ".stream-transition",
+      "sourceIds": [1, 3, 7, 9],
+      "sourceContributions": {
+        "3": "Unslop's motion guidance led to transform-based movement rather than layout animation.",
+        "1": "Astryx guidance kept the sequence in compositor-friendly CSS transforms.",
+        "7": "Vercel's motion rules required reduced-motion support and explicit transform/opacity transitions.",
+        "9": "Playwright verified changing transform and 50% scroll progress."
+      },
+      "contribution": "Turns four company principles into a moving bridge between the business portfolio and foundation.",
+      "adapted": "Motion-performance and browser evidence principles.",
+      "notCopied": "No external transition component or animation code was copied.",
+      "evidence": ["script.js:updateScrollMotion", "styles.css:.stream-transition", "docs/website-factory/evidence.md"],
+      "rightsStatus": "review-process-only"
+    },
+    {
+      "name": "Pinned foundation story",
+      "selector": ".interlude",
+      "sourceIds": [3, 6, 9],
+      "sourceContributions": {
+        "3": "Unslop review kept the treatment image-led and free from generic placeholder presentation.",
+        "6": "Taste skill guided the restrained editorial relationship between image, statement and supporting label.",
+        "9": "Playwright verified the sticky frame, copy progress and reduced-motion visibility."
+      },
+      "contribution": "Holds the foundation image while the responsibility statement enters with scroll progress.",
+      "adapted": "Accessibility, motion and rendered-proof principles.",
+      "notCopied": "No gallery, image treatment, content or motion library source was copied.",
+      "evidence": ["script.js:updateScrollMotion", "styles.css:.interlude", "docs/website-factory/evidence.md"],
+      "rightsStatus": "review-process-only"
+    },
+    {
+      "name": "Principles and contact resolution",
+      "selector": ".contact",
+      "sourceIds": [3, 6, 7],
+      "sourceContributions": {
+        "3": "Unslop corrected generated punctuation and fragmentary contact copy.",
+        "6": "Taste copywriting reduced the ending to a clear action and plain factual context.",
+        "7": "Vercel guidelines reinforced semantic links, visible focus and specific labels."
+      },
+      "contribution": "Ends the journey with a plain invitation and the verified contact address.",
+      "adapted": "Copy-quality review only.",
+      "notCopied": "No copy or component source was copied.",
+      "evidence": ["index.html:#contact", "styles.css:.contact", "docs/website-factory/evidence.md"],
+      "rightsStatus": "review-process-only"
+    }
+  ]
+}

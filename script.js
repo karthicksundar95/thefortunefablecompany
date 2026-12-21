@@ -1,5 +1,20 @@
 document.documentElement.classList.add("js");
 
+if (new URLSearchParams(window.location.search).get("grounding") === "1") {
+  window.WEBSITE_CRAFT_GROUNDING = {
+    sourceUrl: "/grounding/grounding-sources.json",
+    mapUrl: "/docs/website-factory/grounding-map.json",
+  };
+  const groundingStyle = document.createElement("link");
+  groundingStyle.rel = "stylesheet";
+  groundingStyle.href = "/grounding/grounding-overlay.css";
+  document.head.append(groundingStyle);
+  const groundingScript = document.createElement("script");
+  groundingScript.src = "/grounding/grounding-overlay.js";
+  groundingScript.defer = true;
+  document.body.append(groundingScript);
+}
+
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector(".site-nav");
 
@@ -46,12 +61,16 @@ hero?.addEventListener("pointermove", (event) => {
   const x = (event.clientX - bounds.left) / bounds.width - 0.5;
   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
   heroImage.style.transform = `scale(1.06) translate(${x * -10}px, ${y * -8}px)`;
+  hero.style.setProperty("--lens-x", `${event.clientX - bounds.left}px`);
+  hero.style.setProperty("--lens-y", `${event.clientY - bounds.top}px`);
+  hero.style.setProperty("--lens-size", "155px");
 });
 
 hero?.addEventListener("pointerleave", () => {
   if (heroImage instanceof HTMLImageElement) {
     heroImage.style.transform = "scale(1.03)";
   }
+  hero?.style.setProperty("--lens-size", "0px");
 });
 
 const scrollTrackers = document.querySelectorAll("[data-scroll]");
@@ -105,24 +124,51 @@ queueScrollMotion();
 
 const worldTabs = [...document.querySelectorAll(".world-tab")];
 const worldPanels = [...document.querySelectorAll(".world-panel")];
+const worldColors = ["#72d6ff", "#f0c66d", "#b7e29a", "#d6a7ff", "#ff886e"];
+const worldNames = ["Technology", "Community", "Study", "Learning", "Commerce"];
 let activeWorld = 0;
+let activeWorldTransition = null;
 
 function selectWorld(index) {
-  activeWorld = index;
-  worldTabs.forEach((tab, tabIndex) => {
-    const active = tabIndex === index;
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-pressed", String(active));
-  });
-  worldPanels.forEach((panel, panelIndex) => {
-    const active = panelIndex === index;
-    panel.classList.toggle("is-active", active);
-    panel.hidden = !active;
-  });
+  const apply = () => {
+    activeWorld = index;
+    worldTabs.forEach((tab, tabIndex) => {
+      const active = tabIndex === index;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", String(active));
+    });
+    worldPanels.forEach((panel, panelIndex) => {
+      const active = panelIndex === index;
+      panel.classList.toggle("is-active", active);
+      panel.hidden = !active;
+    });
+    const worldsSection = document.querySelector(".worlds");
+    const current = document.querySelector(".world-current");
+    const ghost = document.querySelector(".world-stage__ghost");
+    worldsSection?.style.setProperty("--world-color", worldColors[index]);
+    if (current) current.textContent = String(index + 1).padStart(2, "0");
+    if (ghost) ghost.textContent = worldNames[index];
+    const url = new URL(window.location.href);
+    url.searchParams.set("world", worldTabs[index].dataset.world);
+    history.replaceState({ world: worldTabs[index].dataset.world }, "", url);
+  };
+  if (document.startViewTransition && !reducedMotion.matches) {
+    activeWorldTransition?.skipTransition();
+    activeWorldTransition = document.startViewTransition(apply);
+    activeWorldTransition.finished.finally(() => {
+      activeWorldTransition = null;
+    });
+  } else {
+    apply();
+  }
 }
 
+const initialWorld = new URLSearchParams(window.location.search).get("world");
+const initialWorldIndex = worldTabs.findIndex((tab) => tab.dataset.world === initialWorld);
+selectWorld(initialWorldIndex >= 0 ? initialWorldIndex : 0);
+
 worldTabs.forEach((tab, index) => {
-  tab.setAttribute("aria-pressed", String(index === 0));
+  tab.setAttribute("aria-pressed", String(index === activeWorld));
   tab.addEventListener("click", () => selectWorld(index));
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(event.key)) return;

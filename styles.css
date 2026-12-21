@@ -23,6 +23,7 @@ body {
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 400;
+  color-scheme: dark;
 }
 
 img {
@@ -90,6 +91,7 @@ a {
 }
 
 .hero-image,
+.hero-lens,
 .hero-shade {
   position: absolute;
   inset: 0;
@@ -105,7 +107,18 @@ a {
   transform: scale(1.03);
 }
 
+.hero-lens {
+  z-index: 1;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: grayscale(0.2) contrast(1.12) brightness(0.9);
+  clip-path: circle(var(--lens-size, 120px) at var(--lens-x, 50%) var(--lens-y, 50%));
+  opacity: 0.82;
+  pointer-events: none;
+}
+
 .hero-shade {
+  z-index: 1;
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 35%),
     linear-gradient(0deg, rgba(0, 0, 0, 0.76), transparent 54%);
@@ -150,6 +163,7 @@ a {
   line-height: 0.72;
   letter-spacing: -0.075em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .hero h1 span {
@@ -313,6 +327,19 @@ a {
   border-bottom: 1px solid rgba(244, 242, 236, 0.28);
 }
 
+.worlds::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 48%, color-mix(in srgb, var(--world-color, #f4f2ec) 12%, transparent), transparent 36%),
+    linear-gradient(115deg, transparent 55%, color-mix(in srgb, var(--world-color, #f4f2ec) 8%, transparent));
+  content: "";
+  opacity: 0.72;
+  transition: background 700ms ease;
+  pointer-events: none;
+}
+
 .worlds__network {
   position: absolute;
   inset: 0;
@@ -375,6 +402,7 @@ a {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   transition: color 350ms ease, transform 350ms ease;
+  touch-action: manipulation;
 }
 
 .world-tab span {
@@ -415,6 +443,40 @@ a {
   border-left: 1px solid rgba(244, 242, 236, 0.28);
 }
 
+.world-stage__counter {
+  position: absolute;
+  z-index: 1;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.world-current {
+  color: var(--world-color, var(--white));
+  font-family: var(--serif);
+  font-size: 28px;
+}
+
+.world-stage__ghost {
+  position: absolute;
+  z-index: 0;
+  left: 7%;
+  top: 14%;
+  color: color-mix(in srgb, var(--world-color, #f4f2ec) 8%, transparent);
+  font-family: var(--serif);
+  font-size: clamp(110px, 20vw, 330px);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 700ms ease;
+}
+
 .world-panel {
   position: absolute;
   inset: 0;
@@ -453,6 +515,7 @@ a {
   font-weight: 400;
   line-height: 0.78;
   letter-spacing: -0.065em;
+  text-wrap: balance;
 }
 
 .world-panel > p:not(.world-panel__eyebrow) {
@@ -744,6 +807,10 @@ button:focus-visible {
     object-position: 52% 50%;
   }
 
+  .hero-lens {
+    display: none;
+  }
+
   .hero-actions {
     left: 18px;
     right: 18px;
@@ -821,6 +888,16 @@ button:focus-visible {
     border-left: 0;
   }
 
+  .world-stage__counter {
+    top: 20px;
+    right: 18px;
+  }
+
+  .world-stage__ghost {
+    top: 22%;
+    font-size: 30vw;
+  }
+
   .world-panel {
     padding: 54px 18px 70px;
   }
@@ -882,6 +959,19 @@ button:focus-visible {
   .site-footer {
     flex-direction: column;
     padding: 24px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lens,
+  .world-stage__ghost {
+    display: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
@@ -968,6 +1058,38 @@ button:focus-visible {
 
   .world-panel.is-active {
     transition-delay: 0s;
+  }
+
+  ::view-transition-old(root) {
+    animation: world-out 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-new(root) {
+    animation: world-in 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes world-out {
+    to {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+
+  @keyframes world-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(1.015);
+    }
+  }
+
+  .world-stage__ghost {
+    animation: ghost-drift 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes ghost-drift {
+    to {
+      transform: translate3d(-3%, 3%, 0);
+    }
   }
 
   .interlude-copy > * {
